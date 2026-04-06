@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini CRM</title>
+</head>
+
+<body style="text-align:center; font-family:Arial; background:#eef2f7;">
+
+<h1 style="color:#333;">Client Lead Management</h1>
+
+<input type="text" id="name" placeholder="Client Name"
+style="padding:10px; width:250px; border-radius:5px; border:1px solid #ccc;"><br><br>
+
+<input type="email" id="email" placeholder="Email"
+style="padding:10px; width:250px; border-radius:5px; border:1px solid #ccc;"><br><br>
+
+<button onclick="addLead()"
+style="padding:10px 20px; background:#007bff; color:white; border:none; border-radius:5px; cursor:pointer;">
+Add Lead
+</button>
+
+<h2 style="color:#444;">Leads</h2>
+<ul id="leadList" style="padding:0;"></ul>
+
+<script>
+let leads = [];
+
+function addLead() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    if (name === "" || email === "") {
+        alert("Fill all fields");
+        return;
+    }
+
+    leads.push({name, email, status: "New"});
+    displayLeads();
+
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+}
+
+function displayLeads() {
+    let list = document.getElementById("leadList");
+    list.innerHTML = "";
+
+    leads.forEach((lead, index) => {
+        let li = document.createElement("li");
+
+        // 🔥 Stylish Card
+        li.style.border = "1px solid #ddd";
+        li.style.padding = "15px";
+        li.style.margin = "10px auto";
+        li.style.background = "white";
+        li.style.width = "60%";
+        li.style.borderRadius = "10px";
+        li.style.boxShadow = "0 4px 8px rgba(0,0,0,0.1)";
+
+        li.innerHTML = `
+            <b style="font-size:18px;">${lead.name}</b><br>
+            ${lead.email}<br>
+            Status: <b style="color:green;">${lead.status}</b><br><br>
+
+            <button onclick="updateStatus(${index})"
+            style="padding:5px 10px; background:orange; color:white; border:none; border-radius:5px;">
+            Update</button>
+
+            <button onclick="deleteLead(${index})"
+            style="padding:5px 10px; background:red; color:white; border:none; border-radius:5px;">
+            Delete</button>
+        `;
+
+        list.appendChild(li);
+    });
+}
+
+function updateStatus(index) {
+    leads[index].status = "Contacted";
+    displayLeads();
+}
+
+function deleteLead(index) {
+    leads.splice(index, 1);
+    displayLeads();
+}
+</script>
+
+</body>
+</html>
